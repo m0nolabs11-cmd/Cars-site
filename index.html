@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR MOTORS — Галерея легендарных машин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Manrope:wght@300;400;600;800&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ПРЕЛОАДЕР -->
+  <div class="loader" id="loader">
+    <div class="loader__logo">NOIR<span>MOTORS</span></div>
+    <div class="loader__count" id="loaderCount">0</div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+  </div>
+
+  <!-- КУРСОР -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"><span id="cursorText"></span></div>
+
+  <!-- ШАПКА -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo">NOIR<span>MOTORS</span></a>
+    <nav class="nav__links">
+      <a href="#collection" data-hover>Коллекция</a>
+      <a href="#showroom" data-hover>Шоурум</a>
+      <a href="#numbers" data-hover>Цифры</a>
+      <a href="#drive" data-hover>Тест-драйв</a>
+    </nav>
+    <a href="#drive" class="btn btn--small magnetic" data-hover>Записаться</a>
+  </header>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__bg">
+      <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=2200&q=80" alt="" onerror="this.remove()" />
+    </div>
+    <canvas class="hero__canvas" id="warp"></canvas>
+    <div class="hero__vignette"></div>
+
+    <div class="hero__content">
+      <p class="eyebrow reveal-hero">Коллекция 2026 · Италия · Япония · Германия</p>
+      <h1 class="hero__title">
+        <span class="line"><span class="split">За гранью</span></span>
+        <span class="line"><span class="split accent">скорости</span></span>
+      </h1>
+      <p class="hero__sub reveal-hero">Ferrari, Lamborghini, Porsche и легендарные Land Cruiser —<br/>машины, от которых замирает сердце. Смотри. Сравнивай. Выбирай.</p>
+      <div class="hero__cta reveal-hero">
+        <a href="#collection" class="btn magnetic" data-hover><span>Смотреть коллекцию</span></a>
+        <a href="#showroom" class="btn btn--ghost magnetic" data-hover><span>Открыть шоурум</span></a>
+      </div>
+    </div>
+
+    <div class="hero__meta">
+      <div><b data-count="1015">0</b><small>л.с. максимум</small></div>
+      <div><b data-count="2.5" data-dec="1">0</b><small>сек до 100 км/ч</small></div>
+      <div><b data-count="350">0</b><small>км/ч предел</small></div>
+    </div>
+
+    <div class="scroll-hint"><span></span>Скролл</div>
+  </section>
+
+  <!-- БЕГУЩАЯ СТРОКА -->
+  <section class="marquee">
+    <div class="marquee__track">
+      <span>FERRARI</span><em>✦</em><span>LAMBORGHINI</span><em>✦</em><span>PORSCHE</span><em>✦</em><span>LAND CRUISER</span><em>✦</em><span>PRADO</span><em>✦</em>
+      <span>FERRARI</span><em>✦</em><span>LAMBORGHINI</span><em>✦</em><span>PORSCHE</span><em>✦</em><span>LAND CRUISER</span><em>✦</em><span>PRADO</span><em>✦</em>
+    </div>
+  </section>
+
+  <!-- МАНИФЕСТ -->
+  <section class="manifest">
+    <p class="manifest__text" id="manifest">
+      Мы не продаём машины. Мы собираем эмоции — рёв V12 на рассвете, тишину гибрида в ночном городе и абсолютную уверенность внедорожника там, где кончается асфальт.
+    </p>
+  </section>
+
+  <!-- ГОРИЗОНТАЛЬНАЯ КОЛЛЕКЦИЯ -->
+  <section class="collection" id="collection">
+    <div class="collection__sticky">
+      <div class="collection__head">
+        <p class="eyebrow">01 — Коллекция</p>
+        <h2 class="h2">Шесть характеров.<br/><i>Одна страсть.</i></h2>
+      </div>
+      <div class="collection__track" id="track"></div>
+      <div class="collection__progress"><i id="trackBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ШОУРУМ -->
+  <section class="showroom" id="showroom">
+    <div class="showroom__glow" id="showGlow"></div>
+    <div class="showroom__head">
+      <p class="eyebrow">02 — Шоурум</p>
+      <h2 class="h2">Осмотри каждую<br/><i>в деталях</i></h2>
+    </div>
+
+    <div class="showroom__tabs" id="tabs"></div>
+
+    <div class="showroom__stage">
+      <div class="showroom__bigname" id="bigName">FERRARI</div>
+      <div class="showroom__img" id="showImg"></div>
+      <div class="showroom__info">
+        <p class="showroom__brand" id="showBrand"></p>
+        <h3 class="showroom__model" id="showModel"></h3>
+        <p class="showroom__desc" id="showDesc"></p>
+        <div class="specs" id="specs"></div>
+        <div class="showroom__price">
+          <small>Ориентировочная цена</small>
+          <b id="showPrice"></b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦИФРЫ -->
+  <section class="numbers" id="numbers">
+    <p class="eyebrow">03 — В цифрах</p>
+    <div class="numbers__grid">
+      <div class="num reveal"><b data-count="4113">0</b><span>лошадиных сил во всей коллекции</span></div>
+      <div class="num reveal"><b data-count="6">0</b><span>легендарных моделей в шоуруме</span></div>
+      <div class="num reveal"><b data-count="3">0</b><span>страны-производителя</span></div>
+      <div class="num reveal"><b data-count="24">0</b><span>часа в сутки — открыт онлайн</span></div>
+    </div>
+  </section>
+
+  <!-- ЦИТАТА -->
+  <section class="quote">
+    <div class="quote__bg"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=80" alt="" onerror="this.remove()" /></div>
+    <blockquote class="reveal">
+      «Машина — это не способ добраться из точки А в точку Б.<br/>Это причина <i>выехать</i> из точки А.»
+    </blockquote>
+  </section>
+
+  <!-- ТЕСТ-ДРАЙВ -->
+  <section class="drive" id="drive">
+    <div class="drive__left reveal">
+      <p class="eyebrow">04 — Тест-драйв</p>
+      <h2 class="h2">Почувствуй<br/><i>за рулём</i></h2>
+      <p class="drive__text">Оставь заявку — и мы подберём время, трассу и машину мечты. Это демо-форма: данные никуда не отправляются.</p>
+    </div>
+    <form class="drive__form reveal" id="driveForm">
+      <label class="field"><input type="text" required placeholder=" " /><span>Имя</span></label>
+      <label class="field">
+        <select required id="carSelect">
+          <option value="" disabled selected></option>
+        </select>
+        <span>Модель</span>
+      </label>
+      <label class="field"><input type="date" required placeholder=" " /><span class="up">Дата</span></label>
+      <button class="btn btn--full magnetic" data-hover type="submit"><span>Забронировать заезд</span></button>
+      <div class="drive__ok" id="driveOk">✦ Заявка принята. Мотор уже прогревается.</div>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__logo">NOIR<span>MOTORS</span></div>
+    <p>Фан-проект. Все марки принадлежат их владельцам. Фото — Unsplash.</p>
+    <p>© 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
